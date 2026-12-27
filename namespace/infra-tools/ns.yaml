@@ -1,0 +1,11 @@
+# Namespace самого Argo CD. Його створює Terraform (helm_release, create_namespace),
+# тут він описаний, щоб стан namespace теж був у Git.
+# Prune/Delete=false: Argo CD ніколи не видалить namespace, у якому живе сам.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: infra-tools
+  labels:
+    purpose: infra
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
